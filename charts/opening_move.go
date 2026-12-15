@@ -1,7 +1,6 @@
 package charts
 
 import (
-	"slices"
 	"sort"
 
 	"github.com/go-echarts/go-echarts/v2/charts"
@@ -10,7 +9,7 @@ import (
 	"COM6103-assessment/lichess"
 )
 
-func generateWinRateChart(data lichess.LichessData) *charts.Bar {
+func generateWinRateChart(data lichess.LichessData, database string) *charts.Bar {
 	bar := charts.NewBar()
 
 	var sans []string
@@ -18,27 +17,13 @@ func generateWinRateChart(data lichess.LichessData) *charts.Bar {
 	var blackRates []opts.BarData
 	var drawRates []opts.BarData
 
-	moves := slices.Clone(data.Moves)
-
-	// Sort by white win rate descending
-	sort.Slice(moves, func(i, j int) bool {
-		totalI := float64(moves[i].White + moves[i].Black + moves[i].Draws)
-		totalJ := float64(moves[j].White + moves[j].Black + moves[j].Draws)
-
-		if totalI == 0 || totalJ == 0 {
-			return false
-		}
-
-		return float64(moves[i].White)/totalI > float64(moves[j].White)/totalJ
-	})
+	moves := mostPlayedMoves(data)
 
 	for _, move := range moves {
 		total := float64(move.White + move.Black + move.Draws)
-
 		if total == 0 {
 			continue
 		}
-
 		sans = append(sans, move.San)
 
 		whiteRates = append(whiteRates, opts.BarData{
@@ -56,12 +41,20 @@ func generateWinRateChart(data lichess.LichessData) *charts.Bar {
 
 	bar.SetGlobalOptions(
 		charts.WithInitializationOpts(opts.Initialization{
-			Width:  "40vw",
-			Height: "50vh",
+			Width:  chartWidth,
+			Height: chartHeight,
 		}),
-		charts.WithYAxisOpts(opts.YAxis{
-			Type: "value",
-			Max:  100,
+		charts.WithTitleOpts(opts.Title{
+			Title:    "Outcome rates by opening move",
+			Subtitle: database + " | top 10 moves by games played",
+			Left:     "center",
+			Top:      "10px",
+		}),
+		charts.WithLegendOpts(opts.Legend{Top: "76px", Left: "center"}),
+		charts.WithGridOpts(opts.Grid{Top: "112px", Bottom: "85", ContainLabel: opts.Bool(true)}),
+		charts.WithYAxisOpts(opts.YAxis{Type: "value", Max: 100}),
+		charts.WithXAxisOpts(opts.XAxis{
+			AxisLabel: &opts.AxisLabel{FontSize: 10, HideOverlap: opts.Bool(true)},
 		}),
 	)
 
@@ -88,43 +81,56 @@ func generateWinRateChart(data lichess.LichessData) *charts.Bar {
 	return bar
 }
 
-func generatePopularityChart(data lichess.LichessData) *charts.Bar {
+func generatePopularityChart(data lichess.LichessData, database string) *charts.Bar {
 	bar := charts.NewBar()
 
 	var sans []string
-	var whiteRates []opts.BarData
+	var gameCounts []opts.BarData
 
-	moves := slices.Clone(data.Moves)
-
-	// Sort by white popularity descending
-	sort.Slice(moves, func(i, j int) bool {
-		return moves[i].White > moves[j].White
-	})
+	moves := mostPlayedMoves(data)
 
 	for _, move := range moves {
 		sans = append(sans, move.San)
-		whiteRates = append(whiteRates, opts.BarData{
-			Value: move.White,
+		gameCounts = append(gameCounts, opts.BarData{
+			Value: move.White + move.Black + move.Draws,
 		})
 	}
 
 	bar.SetGlobalOptions(
 		charts.WithInitializationOpts(opts.Initialization{
-			Width:  "40vw",
-			Height: "50vh",
+			Width:  chartWidth,
+			Height: chartHeight,
 		}),
-		charts.WithYAxisOpts(opts.YAxis{
-			Type: "value",
+		charts.WithTitleOpts(opts.Title{
+			Title:    "Most-played opening moves",
+			Subtitle: database + " | top 10 by games played",
+			Left:     "center",
+			Top:      "10px",
+		}),
+		charts.WithLegendOpts(opts.Legend{Show: opts.Bool(false)}),
+		charts.WithGridOpts(opts.Grid{Bottom: "60", ContainLabel: opts.Bool(true)}),
+		charts.WithYAxisOpts(opts.YAxis{Type: "value"}),
+		charts.WithXAxisOpts(opts.XAxis{
+			AxisLabel: &opts.AxisLabel{FontSize: 10, HideOverlap: opts.Bool(true)},
 		}),
 	)
 
 	bar.SetXAxis(sans)
 
-	bar.AddSeries("Popularity of white's first moves", whiteRates,
-		charts.WithBarChartOpts(opts.BarChart{
-			Stack: "total",
-		}),
-	)
+	bar.AddSeries("Games played", gameCounts)
 
 	return bar
+}
+
+func mostPlayedMoves(data lichess.LichessData) []lichess.OpeningMove {
+	moves := append([]lichess.OpeningMove(nil), data.Moves...)
+	sort.Slice(moves, func(i, j int) bool {
+		totalI := moves[i].White + moves[i].Black + moves[i].Draws
+		totalJ := moves[j].White + moves[j].Black + moves[j].Draws
+		return totalI > totalJ
+	})
+	if len(moves) > 10 {
+		moves = moves[:10]
+	}
+	return moves
 }
