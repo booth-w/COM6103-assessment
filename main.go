@@ -23,8 +23,14 @@ func initEnv() {
 
 func main() {
 	initEnv()
-	lichessData := lichess.GetLichessData(API_KEY, "lichess")
-	mastersData := lichess.GetLichessData(API_KEY, "masters")
-
-	charts.RenderAll(lichessData, mastersData)
+	data, err := lichess.GetDashboardData(API_KEY)
+	if err != nil {
+		slog.Error("Error loading chess data", "error", err)
+		os.Exit(1)
+	}
+	err = charts.RenderAll(data)
+	if err != nil {
+		slog.Error("Error starting chart server", "error", err)
+		os.Exit(1)
+	}
 }

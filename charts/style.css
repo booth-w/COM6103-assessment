@@ -1,4 +1,34 @@
+* {
+	box-sizing: border-box;
+}
+
 body {
-	display: grid;
-	grid-template-columns: repeat(2, 1fr);
+	margin: 0;
+	background: #eceff4;
+	color: #2e3440;
+}
+
+body > .box {
+	display: grid !important;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 32px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 32px;
+}
+
+body > .box > .container {
+	display: block;
+	width: auto;
+	margin: 0;
+	grid-column: auto;
+	overflow: hidden;
+	border: 1px solid #eceff4;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+body > .box > .container > .item {
+	margin: 0;
 }
