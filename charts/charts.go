@@ -19,6 +19,7 @@ func RenderAll(data lichess.DashboardData) error {
 	page.SetPageTitle("Chess Opening Insights")
 	page.SetLayout(components.PageFlexLayout)
 	page.AddCustomizedCSSAssets("style.css")
+	page.AddCustomizedJSAssets("modal.js")
 
 	page.AddCharts(
 		generatePopularityChart(data.Lichess, "Lichess database"),
@@ -43,6 +44,10 @@ func RenderAll(data lichess.DashboardData) error {
 
 	http.HandleFunc("/style.css", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "charts/style.css")
+	})
+
+	http.HandleFunc("/modal.js", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "charts/modal.js")
 	})
 
 	if err := http.ListenAndServe(":8080", nil); err != nil {
