@@ -22,7 +22,7 @@ func generateHistoryChart(history []lichess.HistoryEntry) *charts.Line {
 		charts.WithInitializationOpts(opts.Initialization{Width: chartWidth, Height: chartHeight}),
 		charts.WithTitleOpts(opts.Title{
 			Title:    "Lichess opening activity over time",
-			Subtitle: "Monthly games in the opening explorer database",
+			Subtitle: "Number of games played per month | Lichess database",
 			Left:     "center",
 			Top:      "10px",
 		}),
@@ -35,6 +35,32 @@ func generateHistoryChart(history []lichess.HistoryEntry) *charts.Line {
 		}),
 	)
 	line.SetXAxis(labels)
-	line.AddSeries("Games", monthlyGames, charts.WithLineChartOpts(opts.LineChart{Smooth: opts.Bool(true)}))
+	line.AddSeries("Games", monthlyGames,
+		charts.WithLineChartOpts(opts.LineChart{Smooth: opts.Bool(true)}),
+		charts.WithMarkAreaData([]opts.MarkAreaData{
+			{Name: "COVID-19 lockdown", XAxis: "2020-03"},
+			{XAxis: "2021-06"},
+		}),
+		charts.WithMarkAreaStyleOpts(opts.MarkAreaStyle{
+			ItemStyle: &opts.ItemStyle{
+				Color:   "#f4a261",
+				Opacity: opts.Float(0.22),
+			},
+			Label: &opts.Label{
+				Show:     opts.Bool(true),
+				Color:    "#7a3e00",
+				Position: "insideTop",
+			},
+		}),
+		charts.WithMarkLineStyleOpts(opts.MarkLineStyle{
+			LineStyle: &opts.LineStyle{
+				Color: "#6c5ce7",
+				Type:  "dashed",
+			},
+			Label: &opts.Label{
+				Show: opts.Bool(false),
+			},
+		}),
+	)
 	return line
 }
