@@ -37,6 +37,12 @@ func RenderAll(data lichess.DashboardData) error {
 		),
 		generateHistoryChart(data.Lichess.History),
 	)
+	if data.RatingHeatmap != nil {
+		page.AddCharts(
+			generateRatingOutcomeHeatmap(*data.RatingHeatmap),
+			generateRatingGameCountHeatmap(*data.RatingHeatmap),
+		)
+	}
 
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		page.Render(w)

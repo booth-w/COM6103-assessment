@@ -16,6 +16,7 @@ type DashboardData struct {
 	UltraBullet    LichessData
 	Rapid          LichessData
 	Correspondence LichessData
+	RatingHeatmap  *RatingHeatmapData
 }
 
 func GetDashboardData(apiKey string) (DashboardData, error) {
