@@ -1,0 +1,83 @@
+<footer class="dashboard-notes">
+	<section aria-labelledby="data-scope-title">
+		<h2 id="data-scope-title">Legal, ethical, &amp; equality considerations</h2>
+		<p>
+			<strong>Platform context:</strong> Chess.com advertises more than 300
+			million players (Chess.com, n.d.) and reports hosting over 10 million
+			games each day (Chess.com, 2025). Lichess reports over five million games
+			each day and describes itself as one of the world's most popular chess
+			websites (Lichess, n.d.-a). Separately, Semrush (2026) estimated 236.39 million
+			visits to chess.com and 73.44 million to lichess.org in November 2026,
+			placing Lichess second among the chess sites in its comparison. These are
+			platform-reported figures and estimated visits, notcomparable counts of
+			unique or registered users.
+		</p>
+		<p>
+			Rating heatmaps use rated standard games with completed results and both
+			Elo ratings between 1 and 3,000. Elo is a rating system for chess players
+			(Elo, 1978). The PGN is streamed and only Elo bucket indices, game counts,
+			and White wins are cached. Delete
+			<code>lichess_rating_heatmap_cache.json</code> to rebuild from the file
+			configured by <code>LICHESS_RATED_PGN</code>.
+		</p>
+		<p>
+			<strong>Legal:</strong> The data comes from Lichess's documented Explorer
+			API and its open database, released under CC0 (Creative Commons, n.d.;
+			Lichess, n.d.-b, n.d.-c). API requests were accessed inline with Lichess's
+			current API terms and rate limits. PGN records can include usernames, so
+			names are excluded from the analysis, not shown on the dashboard, and not
+			retained in the aggregate cache.
+		</p>
+		<p>
+			<strong>Ethical:</strong> The analysis uses aggregate outcomes
+			and does not display names, identify players, or profile individuals. The
+			local cache contains only rating-bucket coordinates, game counts, and
+			number of white wins. No sensitive personal attributes are analysed.
+		</p>
+		<p>
+			<strong>Equality:</strong> All data shown comes from Lichess and is not
+			representative of all chess games. The PGN sample excludes casual,
+			non-standard, incomplete, and unrated games. These rules can
+			under-represent casual players and people or games without recorded
+			ratings, so findings should not be generalised to them. All time controls
+			are pooled in the heatmaps, which can hide differences between groups.
+		</p>
+		<p>
+			<strong>Implementation tools:</strong> The dashboard and PGN aggregation
+			are implemented in Go (Go Authors, n.d.), with go-echarts for chart
+			rendering (go-echarts contributors, n.d.) and godotenv for loading
+			environment variables (Joho, n.d.).
+		</p>
+		<p>
+			<strong>Chart and method rationale:</strong> Opening counts and outcomes
+			compare categories, monthly history shows change over time, and paired
+			heatmaps show both observed White-win proportions and the number of games
+			supporting each rating pairing. Position and length support quantitative
+			comparisons, while showing the outcome rate separately from cell volume
+			helps avoid conflating the two (Cleveland &amp; McGill, 1984; Healy, 2018;
+			Wilke, 2019).
+		</p>
+	</section>
+	<section aria-labelledby="references-title">
+		<h2 id="references-title">References</h2>
+		<div class="apa-references">
+			<p>Chess.com. (n.d.). <em>Play chess online on the #1 site!</em> Retrieved December 18, 2026, from <a href="https://www.chess.com/">https://www.chess.com/</a></p>
+			<p>Chess.com. (2025, May 22). <em>About Chess.com.</em> <a href="https://www.chess.com/about">https://www.chess.com/about</a></p>
+			<p>Cleveland, W. S., &amp; McGill, R. (1984). Graphical perception: Theory, experimentation, and application to the development of graphical methods. <em>Journal of the American Statistical Association, 79</em>(387), 531–554. <a href="https://doi.org/10.1080/01621459.1984.10478080">https://doi.org/10.1080/01621459.1984.10478080</a></p>
+			<p>Creative Commons. (n.d.). <em>CC0 1.0 Universal.</em> <a href="https://creativecommons.org/publicdomain/zero/1.0/">https://creativecommons.org/publicdomain/zero/1.0/</a></p>
+			<p>Elo, A. E. (1978). <em>The rating of chessplayers, past and present.</em> Arco Publishing.</p>
+			<p>Go Authors. (n.d.). <em>The Go programming language.</em> Retrieved December 18, 2026, from <a href="https://go.dev/">https://go.dev/</a></p>
+			<p>go-echarts contributors. (n.d.). <em>go-echarts/v2</em> (Version 2.7.3) [Computer software]. GitHub. <a href="https://github.com/go-echarts/go-echarts">https://github.com/go-echarts/go-echarts</a></p>
+			<p>Healy, K. (2018). <em>Data visualization: A practical introduction.</em> Princeton University Press. <a href="https://socviz.co/">https://socviz.co/</a></p>
+			<p>Joho. (n.d.). <em>godotenv</em> (Version 1.5.1) [Computer software]. GitHub. <a href="https://github.com/joho/godotenv">https://github.com/joho/godotenv</a></p>
+			<p>Knaflic, C. N. (2015). <em>Storytelling with data: A data visualization guide for business professionals.</em> Wiley.</p>
+			<p>Lichess. (n.d.-a). <em>About lichess.org.</em> Retrieved December 18, 2026, from <a href="https://lichess.org/about">https://lichess.org/about</a></p>
+			<p>Lichess. (n.d.-b). <em>Lichess API reference.</em> Retrieved December 18, 2026, from <a href="https://lichess.org/api">https://lichess.org/api</a></p>
+			<p>Lichess. (n.d.-c). <em>Lichess open database.</em> Retrieved December 18, 2026, from <a href="https://database.lichess.org/">https://database.lichess.org/</a></p>
+			<p>Semrush. (2026, December 11). <em>Top 6 lichess.org alternatives &amp; competitors.</em> <a href="https://www.semrush.com/website/lichess.org/competitors/">https://www.semrush.com/website/lichess.org/competitors/</a></p>
+			<p>Steyerberg, E. W. (2019). <em>Clinical prediction models: A practical approach to development, validation, and updating</em> (2nd ed.). Springer. <a href="https://doi.org/10.1007/978-3-030-16399-0">https://doi.org/10.1007/978-3-030-16399-0</a></p>
+			<p>Tufte, E. R. (2001). <em>The visual display of quantitative information</em> (2nd ed.). Graphics Press.</p>
+			<p>Wilke, C. O. (2019). <em>Fundamentals of data visualization: A primer on making informative and compelling figures.</em> O’Reilly Media. <a href="https://clauswilke.com/dataviz/">https://clauswilke.com/dataviz/</a></p>
+		</div>
+	</section>
+</footer>
