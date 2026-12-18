@@ -41,12 +41,11 @@ func generateRatingOutcomeHeatmap(data lichess.RatingHeatmapData) *charts.HeatMa
 	heatmap := charts.NewHeatMap()
 	heatmap.SetGlobalOptions(
 		charts.WithInitializationOpts(opts.Initialization{Width: chartWidth, Height: chartHeight}),
+		charts.WithLegendOpts(opts.Legend{Show: opts.Bool(false)}),
 		charts.WithTitleOpts(opts.Title{
 			Title: "White win rate by opponent Elo",
-			Subtitle: fmt.Sprintf("%s | white wins / all games; draws count as non-wins; cells require n≥%d, blank = insufficient data",
-				ratingHeatmapSummary(data), minimumRatingCellGames),
-			Left: "center",
-			Top:  "10px",
+			Left:  "center",
+			Top:   "10px",
 		}),
 		charts.WithGridOpts(opts.Grid{Top: "80px", Bottom: "105px", Left: "90px", Right: "35px", ContainLabel: opts.Bool(true)}),
 		charts.WithTooltipOpts(opts.Tooltip{Trigger: "item"}),
@@ -115,11 +114,11 @@ func generateRatingGameCountHeatmap(data lichess.RatingHeatmapData) *charts.Heat
 	heatmap := charts.NewHeatMap()
 	heatmap.SetGlobalOptions(
 		charts.WithInitializationOpts(opts.Initialization{Width: chartWidth, Height: chartHeight}),
+		charts.WithLegendOpts(opts.Legend{Show: opts.Bool(false)}),
 		charts.WithTitleOpts(opts.Title{
-			Title:    "Number of games by Elo pairing",
-			Subtitle: fmt.Sprintf("%s | game count in each 20-point Elo pairing", ratingHeatmapSummary(data)),
-			Left:     "center",
-			Top:      "10px",
+			Title: "Number of games by Elo pairing",
+			Left:  "center",
+			Top:   "10px",
 		}),
 		charts.WithGridOpts(opts.Grid{Top: "80px", Bottom: "105px", Left: "90px", Right: "35px", ContainLabel: opts.Bool(true)}),
 		charts.WithTooltipOpts(opts.Tooltip{Trigger: "item"}),

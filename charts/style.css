@@ -6,6 +6,80 @@ body {
 	margin: 0;
 	background: #eceff4;
 	color: #2e3440;
+	font-family: system-ui;
+}
+
+.investigation-intro,
+.dashboard-notes {
+	width: min(1200px, calc(100% - 64px));
+	margin: 28px auto;
+	padding: 28px 36px;
+	border: 1px solid #d8dee9;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+	line-height: 1.6;
+}
+
+.investigation-intro h1,
+.dashboard-notes h2 {
+	line-height: 1.25;
+}
+
+.investigation-intro h1 {
+	margin: 0 0 10px;
+}
+
+.investigation-intro p,
+.dashboard-notes p {
+	margin: 0 0 12px;
+}
+
+.investigation-intro ol {
+	margin: 0 0 12px;
+	padding-left: 24px;
+}
+
+.investigation-intro li {
+	margin-bottom: 4px;
+}
+
+.investigation-intro__title {
+	margin-bottom: 6px !important;
+	color: #52718a;
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.investigation-intro__footer {
+	color: #4c566a;
+	font-size: 0.9rem;
+}
+
+.dashboard-notes code {
+	padding: 2px 5px;
+	border-radius: 4px;
+	background: #edf2f7;
+	font-size: 0.9em;
+}
+
+.dashboard-notes h2 {
+	margin: 22px 0 12px;
+	font-size: 1.3rem;
+}
+
+.apa-references a {
+	color: #245c80;
+}
+
+.chart-note {
+	margin: 16px;
+	border-top: 1px solid black;
+	color: #4c566a;
+	font-size: 0.95rem;
+	line-height: 1.55;
 }
 
 body > .box {
@@ -84,4 +158,8 @@ body > .box > .container > .item {
 
 body.chart-modal-open {
 	overflow: hidden;
+}
+
+.apa-references p {
+	margin-left: 2em;
 }
